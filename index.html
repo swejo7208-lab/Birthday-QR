@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy Birthday Varshu papa</title>
+<style>
+  body { margin:0; padding:24px 16px; text-align:center; font-family:sans-serif;
+         background:linear-gradient(#ffd1e8,#e3d5ff); min-height:100vh; overflow-x:hidden; }
+  h1 { color:#a0185a; }
+  button { font-size:22px; padding:14px 28px; margin-top:30vh; border:0;
+           border-radius:40px; background:#e0357a; color:white; }
+  #gift { display:none; }
+  img { width:90%; max-width:360px; margin:14px 0; border:10px solid white;
+        border-radius:12px; box-shadow:0 8px 20px #0003; }
+  .confetti { position:fixed; top:-40px; font-size:24px; pointer-events:none;
+              animation:fall 4s linear forwards; }
+  @keyframes fall { to { transform:translateY(110vh) rotate(360deg); } }
+</style>
+</head>
+<body>
+  <button id="open">🎁 Tap for your surprise</button>
+
+  <div id="gift">
+    <h1>🎂 Happy Birthday! 🎉</h1>
+    <p>Wishing you a day full of joy, laughter and lots of cake.</p>
+    <img src="v1.jpg" alt="Memory 1">
+    <img src="v2.jpg" alt="Memory 2">
+    <p>With love, Bhavani 💖</p>
+  </div>
+
+  <audio id="song" loop src="happy_birthday.mp3"></audio>
+
+<script>
+  document.getElementById("open").onclick = function () {
+    this.style.display = "none";
+    document.getElementById("gift").style.display = "block";
+    document.getElementById("song").play();
+    for (let i = 0; i < 60; i++) {
+      const c = document.createElement("div");
+      c.className = "confetti";
+      c.textContent = ["🎉","🎈","✨","💖"][i % 4];
+      c.style.left = Math.random() * 95 + "vw";
+      c.style.animationDelay = Math.random() * 3 + "s";
+      document.body.appendChild(c);
+    }
+  };
+</script>
+</body>
+</html>
